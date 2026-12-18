@@ -42,8 +42,10 @@ from capigen.tools import build_registry, chase, resolve_enum_values, version_ke
 # DuckDB.jl policy
 # ---------------------------------------------------------------------------
 
-# The message when the env var is unset: this fork has no DuckDB_jll, the library always comes from the env var.
-MISSING_LIBRARY = "DuckDB: set JULIA_DUCKDB_LIBRARY to the path of libduckdb before loading DuckDB"
+# When the env var is unset: this fork has no DuckDB_jll, so the library is the one Pollis ships, at the path it keeps
+# across updates, and the message when that is missing too.
+POLLIS_LIBRARY = 'joinpath(homedir(), ".pollis", "duckdb", Sys.iswindows() ? "duckdb.dll" : Sys.isapple() ? "libduckdb.dylib" : "libduckdb.so")'
+MISSING_LIBRARY = "DuckDB: set JULIA_DUCKDB_LIBRARY to the path of libduckdb, or install Pollis, which puts its DuckDB at $libduckdb"
 # Banner title of the generated files.
 TITLE = "DuckDB Julia API"
 
@@ -447,7 +449,9 @@ def _render_header(version: str, invocation: str | None, names: dict) -> list[st
         f'if "{names["env_var"]}" in keys(ENV)',
         f'    {names["lib"]} = ENV["{names["env_var"]}"]',
         "else",
-        f'    error("{MISSING_LIBRARY}")',
+        "    # The engine Pollis ships, at the path it keeps across updates",
+        f'    {names["lib"]} = {POLLIS_LIBRARY}',
+        f'    isfile({names["lib"]}) || error("{MISSING_LIBRARY}")',
         "end",
         "",
         f'{names["version_const"]} = v"{version}"',

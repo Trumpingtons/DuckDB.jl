@@ -1,6 +1,6 @@
 # Official DuckDB Julia Package
 
-> **This fork, used by [Pollis](https://pollis.org), differs from [duckdb/DuckDB.jl](https://github.com/duckdb/DuckDB.jl) in one way: it has no `DuckDB_jll` dependency.** The library always comes from the `JULIA_DUCKDB_LIBRARY` environment variable, which Pollis sets to the official `libduckdb` it ships, so Julia and Pollis share one DuckDB engine. Loading the package without the variable set is an error.
+> **This fork, used by [Pollis](https://pollis.org), differs from [duckdb/DuckDB.jl](https://github.com/duckdb/DuckDB.jl) in one way: it has no `DuckDB_jll` dependency.** The library comes from the `JULIA_DUCKDB_LIBRARY` environment variable, which Pollis sets to the official `libduckdb` it ships, so Julia and Pollis share one DuckDB engine. Without the variable, for example in a terminal outside Pollis, it is that same `libduckdb`, which Pollis keeps at `~/.pollis/duckdb/` (`libduckdb.dylib` on macOS, `libduckdb.so` on Linux, `duckdb.dll` on Windows); loading the package with neither is an error.
 
 DuckDB is a high-performance in-process analytical database system. It is designed to be fast, reliable and easy to use. For more information on the goals of DuckDB, please refer to [the Why DuckDB page on our website](https://duckdb.org/why_duckdb).
 

@@ -15,7 +15,9 @@ using Base.Libc
 if "JULIA_DUCKDB_LIBRARY" in keys(ENV)
     libduckdb = ENV["JULIA_DUCKDB_LIBRARY"]
 else
-    error("DuckDB: set JULIA_DUCKDB_LIBRARY to the path of libduckdb before loading DuckDB")
+    # The engine Pollis ships, at the path it keeps across updates
+    libduckdb = joinpath(homedir(), ".pollis", "duckdb", Sys.iswindows() ? "duckdb.dll" : Sys.isapple() ? "libduckdb.dylib" : "libduckdb.so")
+    isfile(libduckdb) || error("DuckDB: set JULIA_DUCKDB_LIBRARY to the path of libduckdb, or install Pollis, which puts its DuckDB at $libduckdb")
 end
 
 DUCKDB_API_VERSION = v"1.2.0"
